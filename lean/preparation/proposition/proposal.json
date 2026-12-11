@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\phi=(1+\\sqrt 5)/2$. The canonical base-phi digits of $N$ are the finitely supported digits $(d_i(N))_{i\\in\\mathbb Z}$ in $\\{0,1\\}$ with $d_i(N)d_{i+1}(N)=0$ and $N=\\sum_{i\\in\\mathbb Z}d_i(N)\\phi^i$. Read digits outside the support as zero.",
+      "id": "canonical-digits",
+      "lean_fragment": "  let phi : ℝ := Real.goldenRatio\n  let canonical : ℕ → (ℤ →₀ ℕ) → Prop := fun N digits =>\n    (∀ i : ℤ, digits i ≤ 1) ∧\n    (∀ i : ℤ, digits i = 1 → digits (i + 1) = 0) ∧\n    Finset.sum digits.support (fun i => (digits i : ℝ) * phi ^ i) = (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $w=w_1\\cdots w_m$ be a nonempty binary word and let $R_{\\cdot w}$ be the increasing occurrence sequence of integers $N\\ge 2$ whose negative-position digits satisfy $d_{-j}(N)=w_j$ for every $1\\le j\\le m$. Suppose that $R_{\\cdot w}$ has at least one term.",
+      "id": "padded-negative-prefix",
+      "lean_fragment": "  let occurrences : List Bool → Set ℤ := fun w =>\n    {z | ∃ N : ℕ, z = (N : ℤ) ∧ 2 ≤ N ∧\n      ∃ digits : ℤ →₀ ℕ, canonical N digits ∧\n        ∀ j : Fin w.length, digits (-((j.val + 1 : ℕ) : ℤ)) = (if w.get j then 1 else 0)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $R_{\\cdot w}$ has at least one term.",
+      "id": "occurring-nonempty-words",
+      "lean_fragment": "∀ w : List Bool, 0 < w.length → (occurrences w).Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lucas numbers are defined by $L_0=2$, $L_1=1$ and $L_{k+2}=L_{k+1}+L_k$.",
+      "id": "lucas-gap-values",
+      "lean_fragment": "  let lucas : ℕ → ℕ := fun k =>\n    (Nat.rec (motive := fun _ => ℕ × ℕ) (2, 1)\n      (fun _ pair => (pair.2, pair.1 + pair.2)) k).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the alphabet with letters $a,b$, let $x_F$ be the Fibonacci word obtained by iterating $a\\mapsto ab$, $b\\mapsto a$ from $a$. Equivalently, its $n$th letter for $n\\ge1$ is $a$ when $\\lfloor(n+1)\\phi\\rfloor-\\lfloor n\\phi\\rfloor=2$ and is $b$ otherwise.",
+      "id": "fibonacci-gap-word",
+      "lean_fragment": "  let fibonacciGap : ℕ → ℕ → ℕ → ℕ := fun a b n =>\n    if (⌊((n + 2 : ℕ) : ℝ) * phi⌋ : ℤ) - ⌊((n + 1 : ℕ) : ℝ) * phi⌋ = 2\n    then a else b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $x_G=bx_F$ and $x_H=ax_F$. For $T\\in\\{F,G,H\\}$, the family $V_T(a,b)$ consists of the sequences with an arbitrary integer first term and successive differences equal to $x_T$, interpreting its letters as the integer gaps $a,b$.",
+      "id": "gap-families-and-term-sets",
+      "lean_fragment": "  let gap : Fin 3 → ℕ → ℕ → ℕ → ℕ := fun family a b n =>\n    if family = 0 then fibonacciGap a b n\n    else match n with\n      | 0 => if family = 1 then b else a\n      | k + 1 => fibonacciGap a b k\n  let arm : Fin 3 → ℕ → ℕ → ℤ → Set ℤ := fun family a b first =>\n    {z | ∃ n : ℕ,\n      z = first + ((Finset.sum (Finset.range n) (fun j => gap family a b j) : ℕ) : ℤ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there are Lucas numbers $a,b$ for which $R_{\\cdot w}$ is a sequence in one of the families $V_F(a,b)$, $V_G(a,b)$ or $V_H(a,b)$, or the increasing union of the term sets of three sequences drawn from these families with that pair of gap values. Each component has its own choice of family and integer first term.",
+      "id": "classification-disjunction",
+      "lean_fragment": "    ∃ aIndex bIndex : ℕ,\n      let a := lucas aIndex\n      let b := lucas bIndex\n      (∃ (family : Fin 3) (first : ℤ), occurrences w = arm family a b first) ∨\n      (∃ (families : Fin 3 → Fin 3) (firsts : Fin 3 → ℤ),\n        occurrences w = {z | ∃ j : Fin 3, z ∈ arm (families j) a b (firsts j)})",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e347a64f96037f9d532f6060de29fcbe48667443",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for the entire occurrence sequence of every nonempty prefix that occurs among integers at least two. The result would give one sequence with Fibonacci-based gaps or a union of three such sequences with a common pair of Lucas gap values.",
+      "credit": "F. Michel Dekking posed the conjecture in the first arXiv version of The structure of base phi expansions in 2023. Proposition 7.8 in that paper gives the listed cases through length three.",
+      "motivation": "Negative tails of canonical golden-ratio expansions fail to appear in lexicographic order. A classification by successive gaps would describe which integers have each occurring negative prefix.",
+      "statement": "Let $w=w_1\\cdots w_m$ be a nonempty binary word and let $R_{\\cdot w}$ be the increasing occurrence sequence of integers $N\\ge 2$ whose negative-position digits satisfy $d_{-j}(N)=w_j$ for every $1\\le j\\le m$. Suppose that $R_{\\cdot w}$ has at least one term.\n\nProve that there are Lucas numbers $a,b$ for which $R_{\\cdot w}$ is a sequence in one of the families $V_F(a,b)$, $V_G(a,b)$ or $V_H(a,b)$, or the increasing union of the term sets of three sequences drawn from these families with that pair of gap values. Each component has its own choice of family and integer first term.",
+      "title": "Dekking’s conjecture on negative prefixes in base phi"
+    },
+    "zh": {
+      "contribution": "形式化命题要求刻画在至少为二的整数中出现的每个非空负位前缀的完整出现序列。结论给出一个由斐波那契字决定间距的序列，或者采用同一对卢卡斯间距的三个此类序列的并集。",
+      "credit": "F. Michel Dekking 于二〇二三年在《黄金比例进制展开的结构》的 arXiv 第一版提出这一猜想，并在命题 7.8 给出所列长度至多为三的情形。",
+      "motivation": "规范黄金比例进制展开的负位尾串没有按字典序出现。按相邻出现的间距分类，可以刻画每个可出现的负位前缀对应哪些整数。",
+      "statement": "设 $w=w_1\\cdots w_m$ 是非空二进制字。将所有满足 $d_{-j}(N)=w_j$（对每个 $1\\le j\\le m$）的整数 $N\\ge 2$ 按递增顺序排列，记所得出现序列为 $R_{\\cdot w}$。假设该序列至少有一项。\n\n证明存在两个卢卡斯数 $a,b$，使得 $R_{\\cdot w}$ 属于 $V_F(a,b)$、$V_G(a,b)$ 或 $V_H(a,b)$ 中的一族，或者由这三族中采用同一对间距的三个序列的值域取并集后按递增顺序排列而成。每个分支各自选取所属的族和整数首项。",
+      "title": "Dekking 的黄金比例进制负位前缀猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030812-DE4A-DekkingBasePhiNegativePrefixTrident",
+  "review_scope": {
+    "boundary_cases": "The empty word labels the empty root. Section 7.1 starts above one and Proposition 7.8(a) starts the zero-prefix sequence at two. Proposition 7.8(d) identifies the padded 01 and 010 occurrences.",
+    "correspondence": {
+      "conclusion": "For each such word the entire occurrence set equals a member term set of one of the three families or the union of three member term sets, with one pair of Lucas gap values.",
+      "correspondence": "A finitely supported digit function encodes the canonical expansion. A one-based word position corresponds to its negative exponent. Positive Lucas gaps identify an increasing sequence by its term set.",
+      "definitions": "Section 1 gives canonical digits in decreasing exponent order. Section 3 gives the Lucas sequence. Equation 7, Lemma 5.3 and the paragraph above the conjecture identify the three first-difference words.",
+      "hypotheses": "The prefix is a nonempty binary word with a padded occurrence among natural numbers starting at two. The Fibonacci tree, the start of Section 7.1 and Proposition 7.8 give the boundary conventions.",
+      "reviewer": "site-review-pw7ReatChYmm_vJeq8gHrCTRJZso8k8iqZuO0gCFp2M",
+      "scope": "The conjecture introduces one pair of Lucas values before the alternatives. The formal union gives each of three indexed components its own family and integer first term, using ordinary set union as in Section 5.",
+      "source_statement": "F. Michel Dekking, The structure of base phi expansions, arXiv:2305.08349v1, Section 7.2, printed page 22. The unnumbered conjecture follows the proof of Proposition 7.8."
+    },
+    "dependencies": "The target uses Mathlib for the real golden ratio, integer powers and floors, finite supports and sums. The correspondence is supported by Sections 1 and 3, Equation 7, Lemma 5.3 and Section 7.",
+    "domains": "Natural numbers at least two supply occurrences. Digit indices and first terms are integers, expansion sums use the real golden ratio, and gap values come from Lucas numbers at natural indices.",
+    "nonvacuity": "Section 1 gives the canonical expansion of two with negative tail 01. Proposition 7.8(d) includes two in the occurrence sequences of both 01 and 010.",
+    "preparer": "site-publication-e347a64f96037f9d532f6060de29fcbe48667443",
+    "reviewer": "site-review-pw7ReatChYmm_vJeq8gHrCTRJZso8k8iqZuO0gCFp2M",
+    "source_sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935",
+    "target_digest": "08c468c1bfd96d1ead151ed7c343086dc4a6503623f2d2e1348c2be820235e7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. Michel Dekking"
+    ],
+    "locator": "Section 7.2, page 22, the unnumbered Conjecture following Proposition 7.8 in arXiv:2305.08349v1.",
+    "path": "README.md",
+    "prior_credit": "F. Michel Dekking posed the conjecture. His Proposition 7.8 computes the occurrence sequences for the shorter prefixes listed there.",
+    "revision": "e347a64f96037f9d532f6060de29fcbe48667443",
+    "sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935"
+  },
+  "source_digest": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935",
+  "sources": {
+    "README.md": {
+      "sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let phi : ℝ := Real.goldenRatio\n  let canonical : ℕ → (ℤ →₀ ℕ) → Prop := fun N digits =>\n    (∀ i : ℤ, digits i ≤ 1) ∧\n    (∀ i : ℤ, digits i = 1 → digits (i + 1) = 0) ∧\n    Finset.sum digits.support (fun i => (digits i : ℝ) * phi ^ i) = (N : ℝ)\n  let occurrences : List Bool → Set ℤ := fun w =>\n    {z | ∃ N : ℕ, z = (N : ℤ) ∧ 2 ≤ N ∧\n      ∃ digits : ℤ →₀ ℕ, canonical N digits ∧\n        ∀ j : Fin w.length, digits (-((j.val + 1 : ℕ) : ℤ)) = (if w.get j then 1 else 0)}\n  let lucas : ℕ → ℕ := fun k =>\n    (Nat.rec (motive := fun _ => ℕ × ℕ) (2, 1)\n      (fun _ pair => (pair.2, pair.1 + pair.2)) k).1\n  let fibonacciGap : ℕ → ℕ → ℕ → ℕ := fun a b n =>\n    if (⌊((n + 2 : ℕ) : ℝ) * phi⌋ : ℤ) - ⌊((n + 1 : ℕ) : ℝ) * phi⌋ = 2\n    then a else b\n  let gap : Fin 3 → ℕ → ℕ → ℕ → ℕ := fun family a b n =>\n    if family = 0 then fibonacciGap a b n\n    else match n with\n      | 0 => if family = 1 then b else a\n      | k + 1 => fibonacciGap a b k\n  let arm : Fin 3 → ℕ → ℕ → ℤ → Set ℤ := fun family a b first =>\n    {z | ∃ n : ℕ,\n      z = first + ((Finset.sum (Finset.range n) (fun j => gap family a b j) : ℕ) : ℤ)}\n  ∀ w : List Bool, 0 < w.length → (occurrences w).Nonempty →\n    ∃ aIndex bIndex : ℕ,\n      let a := lucas aIndex\n      let b := lucas bIndex\n      (∃ (family : Fin 3) (first : ℤ), occurrences w = arm family a b first) ∨\n      (∃ (families : Fin 3 → Fin 3) (firsts : Fin 3 → ℤ),\n        occurrences w = {z | ∃ j : Fin 3, z ∈ arm (families j) a b (firsts j)})\n",
+    "state": "preparing",
+    "target_digest": "08c468c1bfd96d1ead151ed7c343086dc4a6503623f2d2e1348c2be820235e7c"
+  },
+  "target_id": "proposition"
+}

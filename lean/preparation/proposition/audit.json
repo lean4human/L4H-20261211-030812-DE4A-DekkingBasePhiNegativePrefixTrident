@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The successor rule covers the digits at minus one and zero on opposite sides of the radix point.",
+      "clause": "canonical-digits",
+      "conclusion": "The sum over the support equals the natural number cast into the reals, giving the value of the full integer-indexed sum.",
+      "definitions": "A finitely supported natural-valued digit function encodes the canonical real expansion and supplies zeros outside the support.",
+      "dependencies": "Section 1 gives the real golden ratio, integer powers and uniqueness after ignoring leading and trailing zeros.",
+      "hypotheses": "Binary digits make the adjacent product zero exactly when a digit equal to one forces zero at the next exponent.",
+      "nonvacuity": "The expansion of two displayed in Section 1 supplies finitely supported digits satisfying all three conditions.",
+      "quantifiers": "At every integer index, the digit is at most one and any digit equal to one forces its successor to be zero.",
+      "scope_and_credit": "The frozen definition uses Dekking’s canonical expansion from Section 1 for the occurrence question in Section 7.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 7.8(d) keeps 2, 3 and 4 in both 01 and 010. The finitely supported digit function reads the missing third digit as zero.",
+      "clause": "padded-negative-prefix",
+      "conclusion": "The predicate collects the complete term set of the manuscript sequence. Canonical uniqueness identifies the existential digit witness.",
+      "definitions": "The one-based position in the word is the zero-based Lean position increased by one. Its negative is the exponent to inspect.",
+      "dependencies": "The canonical value constraint identifies the digits and the finite position type limits the agreement to the word length.",
+      "hypotheses": "The candidate integer must be the cast of a natural number at least two and have all required negative digits.",
+      "nonvacuity": "Section 1 displays the negative tail 01 at two, which occurs for both prefixes by Proposition 7.8(d).",
+      "quantifiers": "For each proposed occurrence there is a natural number with canonical digits agreeing at every position of the chosen prefix.",
+      "scope_and_credit": "The digit match follows Dekking’s conjecture and the lower endpoint follows Sections 7.1 and 7.2 and Proposition 7.8(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed tree has an empty root. A word with two adjacent ones has an empty occurrence set by canonicality.",
+      "clause": "occurring-nonempty-words",
+      "conclusion": "Each word satisfying both premises activates the complete classification disjunction and its Lucas witnesses.",
+      "definitions": "Positive list length excludes the root and set nonemptiness means that the chosen word occurs among the represented numbers.",
+      "dependencies": "The premises use the padded occurrence set and the discussion of occurring words that introduces the page 21 tree.",
+      "hypotheses": "The occurrence premise is existence of a matching number in the domain beginning at two.",
+      "nonvacuity": "The negative digits of two witness both a nonempty word of length one and a nonempty word of length two.",
+      "quantifiers": "The universal quantifier ranges over finite binary words of arbitrary length, with premises for positive length and occurrence.",
+      "scope_and_credit": "The word scope follows the Fibonacci tree on page 21 and the preceding description of digit blocks that occur.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two values are two and one. Both are positive, and the recurrence preserves positivity.",
+      "clause": "lucas-gap-values",
+      "conclusion": "The first coordinate at an index is the Lucas value used to interpret either of the gap letters.",
+      "definitions": "The recurrence starts at the ordered pair two and one, then advances to the second coordinate followed by the sum.",
+      "dependencies": "Section 3 on page 4 supplies the recurrence and initial conditions used by the conjecture on page 22.",
+      "hypotheses": "The manuscript and the target require both gap values to be Lucas numbers, with natural indices as witnesses.",
+      "nonvacuity": "The initial values and the sum recurrence supply positive gap witnesses at all indices.",
+      "quantifiers": "The sequence is defined at all natural indices. Two indices are subsequently chosen for the given occurring word.",
+      "scope_and_credit": "Dekking asks for two Lucas numbers and the frozen recurrence implements his convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At Lean index zero the comparison uses twice and once the golden ratio, yielding the initial a.",
+      "clause": "fibonacci-gap-word",
+      "conclusion": "The later floor minus the earlier floor selects a at increment two and b at increment one.",
+      "definitions": "The Fibonacci substitution sends a to ab and b to a. Lemma 5.3 with coefficients one and zero identifies the Fibonacci word with the consecutive floor increments.",
+      "dependencies": "The Beatty sequence with coefficients one and zero in Section 5 gives consecutive floor differences, and Lemma 5.3 identifies their word.",
+      "hypotheses": "Because the golden ratio lies strictly between one and two, an increment in consecutive floors is either one or two.",
+      "nonvacuity": "The substitution starts with a and the floor characterization yields a letter for every subsequent position.",
+      "quantifiers": "The gap rule applies at every natural Lean index, corresponding to one plus that index in the manuscript.",
+      "scope_and_credit": "Dekking recalls the substitution on page 22. Lemma 5.3 credits Allouche and Dekking for the first-difference characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero gives the seed by the empty sum. The next term uses the first gap of the selected family.",
+      "clause": "gap-families-and-term-sets",
+      "conclusion": "A term is its seed plus the sum of the preceding gaps. The difference between successive terms is the prescribed gap.",
+      "definitions": "Family zero uses the Fibonacci word. Families one and two respectively prepend the second and first gap letter.",
+      "dependencies": "The paragraph above the conjecture gives the gap words and choice of integer first terms. Positive gaps make their sorted term sets equivalent to their sequences.",
+      "hypotheses": "The family choice ranges over three labels and the Lucas gap values are positive. The seed is an integer.",
+      "nonvacuity": "Each allowed family contains an increasing sequence for each integer seed and every pair of positive Lucas gaps.",
+      "quantifiers": "Every family allows every integer first term, and the natural term index specifies the number of gaps to add.",
+      "scope_and_credit": "Dekking credits Berstel and Séébold, Theorem 3.1, for the two fixed points obtained by prepending letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality covers the first occurrence and all later occurrences. Repeated values in a union occupy one position in its increasing enumeration.",
+      "clause": "classification-disjunction",
+      "conclusion": "The first branch gives equality with one term set. The second gives equality with the union of three term sets using the same pair.",
+      "definitions": "Section 5 interprets a union of sequences as the increasing enumeration of the union of the sets of their terms.",
+      "dependencies": "The positive gaps determine strictly increasing sequences, so equality of whole term sets is equivalent to equality of their increasing enumerations.",
+      "hypotheses": "The disjunction applies to the full padded occurrence sequence of a nonempty binary prefix occurring at a number at least two.",
+      "nonvacuity": "Proposition 7.8 exhibits examples of single sequences and unions of three for shorter words, within the range of the conjecture.",
+      "quantifiers": "The two Lucas witnesses are chosen for each occurring word before the alternatives. Each component gets its own family and seed.",
+      "scope_and_credit": "The disjunction is Dekking’s original conjecture on page 22. Its shared gap pair precedes the branches and component choices in a union are implicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "965e238c21e688cf9e64342a765116cd1e776c2b1631b26c4c982d91939887fd",
+  "repository": "lean4human/L4H-20261211-030812-DE4A-DekkingBasePhiNegativePrefixTrident",
+  "reviewer_operation": "site-review-pw7ReatChYmm_vJeq8gHrCTRJZso8k8iqZuO0gCFp2M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the conjecture on printed page 22, Section 1 on the canonical digits, Section 3 on Lucas values, the occurrence conventions of Section 7 and the first-difference and increasing-union definitions in Sections 4 and 5 and page 22. The frozen proposition tests every nonempty occurring negative prefix over the domain beginning at two, reads missing digits as zero, chooses two Lucas values and states equality with one family member or the union of three members. Proposition 7.8 supplies boundary examples and partial results.",
+  "source_digest": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935",
+  "target_id": "proposition"
+}
