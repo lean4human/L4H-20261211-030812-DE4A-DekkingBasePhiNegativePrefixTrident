@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030812-DE4A-DekkingBasePhiNegativePrefixTrident",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w=w_1\\cdots w_m$ be a nonempty binary word and let $R_{\\cdot w}$ be the increasing occurrence sequence of integers $N\\ge 2$ whose negative-position digits satisfy $d_{-j}(N)=w_j$ for every $1\\le j\\le m$. Suppose that $R_{\\cdot w}$ has at least one term.\n\nProve that there are Lucas numbers $a,b$ for which $R_{\\cdot w}$ is a sequence in one of the families $V_F(a,b)$, $V_G(a,b)$ or $V_H(a,b)$, or the increasing union of the term sets of three sequences drawn from these families with that pair of gap values. Each component has its own choice of family and integer first term.",
+          "title": "Dekking’s conjecture on negative prefixes in base phi",
+          "value": "A classification would describe the full occurrence sequence of every admissible negative prefix using at most three sequences governed by Fibonacci words and Lucas gaps."
+        },
+        "zh": {
+          "statement": "设 $w=w_1\\cdots w_m$ 是非空二进制字。将所有满足 $d_{-j}(N)=w_j$（对每个 $1\\le j\\le m$）的整数 $N\\ge 2$ 按递增顺序排列，记所得出现序列为 $R_{\\cdot w}$。假设该序列至少有一项。\n\n证明存在两个卢卡斯数 $a,b$，使得 $R_{\\cdot w}$ 属于 $V_F(a,b)$、$V_G(a,b)$ 或 $V_H(a,b)$ 中的一族，或者由这三族中采用同一对间距的三个序列的值域取并集后按递增顺序排列而成。每个分支各自选取所属的族和整数首项。",
+          "title": "Dekking 的黄金比例进制负位前缀猜想",
+          "value": "这一分类将给出每个可出现的负位前缀的完整出现序列，并用至多三个由斐波那契字和卢卡斯间距决定的序列表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. Michel Dekking"
+        ],
+        "locator": "Section 7.2, page 22, the unnumbered Conjecture following Proposition 7.8 in arXiv:2305.08349v1.",
+        "path": "README.md",
+        "prior_credit": "F. Michel Dekking posed the conjecture. His Proposition 7.8 computes the occurrence sequences for the shorter prefixes listed there.",
+        "revision": "e347a64f96037f9d532f6060de29fcbe48667443",
+        "sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935"
+      },
+      "state": "preparing",
+      "target_digest": "08c468c1bfd96d1ead151ed7c343086dc4a6503623f2d2e1348c2be820235e7c"
+    }
+  }
 }
