@@ -24,6 +24,30 @@
           "value": "这一分类将给出每个可出现的负位前缀的完整出现序列，并用至多三个由斐波那契字和卢卡斯间距决定的序列表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word labels the empty root. Section 7.1 starts above one and Proposition 7.8(a) starts the zero-prefix sequence at two. Proposition 7.8(d) identifies the padded 01 and 010 occurrences.",
+        "correspondence": {
+          "conclusion": "For each such word the entire occurrence set equals a member term set of one of the three families or the union of three member term sets, with one pair of Lucas gap values.",
+          "correspondence": "A finitely supported digit function encodes the canonical expansion. A one-based word position corresponds to its negative exponent. Positive Lucas gaps identify an increasing sequence by its term set.",
+          "definitions": "Section 1 gives canonical digits in decreasing exponent order. Section 3 gives the Lucas sequence. Equation 7, Lemma 5.3 and the paragraph above the conjecture identify the three first-difference words.",
+          "hypotheses": "The prefix is a nonempty binary word with a padded occurrence among natural numbers starting at two. The Fibonacci tree, the start of Section 7.1 and Proposition 7.8 give the boundary conventions.",
+          "reviewer": "site-review-pw7ReatChYmm_vJeq8gHrCTRJZso8k8iqZuO0gCFp2M",
+          "scope": "The conjecture introduces one pair of Lucas values before the alternatives. The formal union gives each of three indexed components its own family and integer first term, using ordinary set union as in Section 5.",
+          "source_statement": "F. Michel Dekking, The structure of base phi expansions, arXiv:2305.08349v1, Section 7.2, printed page 22. The unnumbered conjecture follows the proof of Proposition 7.8."
+        },
+        "dependencies": "The target uses Mathlib for the real golden ratio, integer powers and floors, finite supports and sums. The correspondence is supported by Sections 1 and 3, Equation 7, Lemma 5.3 and Section 7.",
+        "domains": "Natural numbers at least two supply occurrences. Digit indices and first terms are integers, expansion sums use the real golden ratio, and gap values come from Lucas numbers at natural indices.",
+        "evidence": {
+          "audit_sha256": "2d8058e7bc30624a1ed2f766501baeb3ab4cb0d5c28fd9c7045b9e9aa6395b8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "965e238c21e688cf9e64342a765116cd1e776c2b1631b26c4c982d91939887fd"
+        },
+        "nonvacuity": "Section 1 gives the canonical expansion of two with negative tail 01. Proposition 7.8(d) includes two in the occurrence sequences of both 01 and 010.",
+        "preparer": "site-publication-e347a64f96037f9d532f6060de29fcbe48667443",
+        "reviewer": "site-review-pw7ReatChYmm_vJeq8gHrCTRJZso8k8iqZuO0gCFp2M",
+        "source_sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935",
+        "target_digest": "08c468c1bfd96d1ead151ed7c343086dc4a6503623f2d2e1348c2be820235e7c"
+      },
       "source": {
         "authors": [
           "F. Michel Dekking"
@@ -34,7 +58,7 @@
         "revision": "e347a64f96037f9d532f6060de29fcbe48667443",
         "sha256": "6221c4e0c7e4859888f4b4c5a616b16ec407c7a6bdc3fc5b1bc2c71a8a81c935"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08c468c1bfd96d1ead151ed7c343086dc4a6503623f2d2e1348c2be820235e7c"
     }
   }
